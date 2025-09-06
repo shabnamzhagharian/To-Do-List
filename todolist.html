@@ -1,0 +1,107 @@
+<html>
+
+<head>
+    <title>To Do List</title>
+    <style>
+        .all {
+            width: 60%;
+        }
+
+        .header {
+            background: pink;
+        }
+
+        .all .write-add {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .all .input {
+            width: 90%;
+            margin-right: 5px;
+        }
+
+        .all .btn {
+            width: 10%;
+        }
+
+        .all .list .li .span {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        span.text {
+            width: 90%;
+            margin-right: 5px;
+        }
+
+        span.show {
+            width: 10%;
+            background: #A7C0DC;
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid blue;
+        }
+
+        .done {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="all">
+        <div class="header">
+            <h1>To Do List</h1>
+        </div>
+        <div class="write-add">
+            <input class="input" placeholder="please write your Task" />
+            <button class="btn">add!</button>
+        </div>
+        <ul class="list">
+        </ul>
+    </div>
+</body>
+<script>
+    var input = document.querySelector(".input");
+    var list = document.querySelector(".list")
+    function add() {
+        if (input.value.trim().length <= 3) {
+            alert("please write task at least 4 char!")
+            input.value = "";
+            input.focus();
+            return;
+        }
+        var item = document.createElement("LI");
+        item.classList.add("li");
+        var span = document.createElement("span")
+        span.classList.add("span")
+        var text = document.createElement("span");
+        text.classList.add("text");
+        text.textContent = input.value;
+        text.addEventListener("click", function () {
+            text.classList.toggle("done");
+        });
+        span.appendChild(text)
+        item.appendChild(span);
+        list.appendChild(item);
+        input.value = "";
+        input.focus();
+        var deleteItem = document.createElement("span");
+        deleteItem.textContent = "x";
+        deleteItem.classList.add("show");
+        deleteItem.addEventListener("click", function () {
+            deleteItem.parentElement.parentElement.remove();
+        })
+        span.appendChild(deleteItem);
+    }
+    var button = document.querySelector(".btn");
+    button.addEventListener("click", add)
+    input.addEventListener("keydown", function (event) {
+        if (event.key == "Enter") {
+            add();
+        }
+    });
+</script>
+
+</html>>
